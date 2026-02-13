@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+    content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="./css/normalize.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon-toDoList.ico">
+    <title>toDoList-Made by CappuccinoRose</title>
+</head>
+
+<body>
+    <header>   
+        <span>To Do List</span>
+        <input type="text" placeholder="Add a new task" id="taskInput"
+            title="Please press Enter,and a new task will be added!">
+    </header>
+    <div class="container">
+        <h3>There is something you need to do.</h3>
+        <div class="count" title="Here is the number of tasks you have not done yet!"></div>
+        <button class="checkedAll" id="selectAllToDo" title="Click to select all tasks"><img
+                src="./images/全选.png"></button>
+    </div>
+    <ul class="toDoList">
+    </ul>
+    <div class="container">
+        <h3>There is something you have done.</h3>
+        <div class="count" tilte="Here is the number of tasks you have done!"></div>
+        <button class="checkedAll" id="selectAllDone" title="Click to unselect all tasks"><img
+                src="./images/全选.png"></button>
+    </div>
+    <ol class="haveDoneList">
+    </ol>
+    <footer>
+        <p>
+            Anything is possible, if you put your mind to it.
+        </p>
+        <p>
+            Made by CappuccinoRose
+        </p>
+    </footer>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

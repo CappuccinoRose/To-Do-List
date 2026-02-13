@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="一个现代仪表盘风格的 Todo List 应用">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>TodoList Pro - CappuccinoRose</title>
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- 左侧：进度面板 -->
+        <aside class="progress-panel">
+            <div class="progress-card">
+                <h2>Today</h2>
+
+                <div class="progress-ring-wrapper">
+                    <svg class="progress-ring" width="180" height="180">
+                        <defs>
+                            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#818cf8"/>
+                                <stop offset="100%" style="stop-color:#6366f1"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="progress-ring-bg" cx="90" cy="90" r="80"/>
+                        <circle class="progress-ring-fill" id="progressCircle" cx="90" cy="90" r="80"/>
+                    </svg>
+                    <div class="progress-label">
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                        <span class="progress-hint">完成率</span>
+                    </div>
+                </div>
+
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="todoCount">0</span>
+                        <span class="stat-label">待办</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="doneCount">0</span>
+                        <span class="stat-label">已完成</span>
+                    </div>
+                </div>
+
+                <p class="progress-status" id="progressStatus">添加任务开始新的一天吧</p>
+            </div>
+        </aside>
+
+        <!-- 中间：主内容区 -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-inner">
+                    <h1 class="logo">To Do List</h1>
+                    <div class="top-actions">
+                        <button id="openAddDialog" class="icon-btn add-btn" title="添加新任务">
+                            <span class="icon-plus"></span>
+                        </button>
+                    </div>
+                </div>
+                <form id="quickAddForm" class="quick-add-form">
+                    <input type="text" id="quickAddInput" placeholder="快速添加任务，按 Enter 添加..." autocomplete="off">
+                    <button type="submit" class="quick-add-btn">
+                        <span class="icon-plus"></span>
+                        添加
+                    </button>
+                </form>
+            </header>
+
+            <section class="task-section">
+                <div class="section-header">
+                    <h2>待办事项</h2>
+                    <button class="checkedAll" id="selectAllToDo">
+                        <span class="icon-check"></span>
+                        <span>全部完成</span>
+                    </button>
+                </div>
+                <div class="empty-state" id="emptyTodo">
+                    <div class="empty-icon"><span class="icon-clipboard"></span></div>
+                    <p class="empty-title">暂无待办</p>
+                    <p class="empty-desc">在上方添加你的第一个任务吧</p>
+                </div>
+                <ul class="toDoList" id="todo-list"></ul>
+            </section>
+        </main>
+
+        <!-- 右侧：已完成 -->
+        <aside class="done-panel">
+            <section class="task-section completed-section">
+                <div class="section-header">
+                    <h2>已完成</h2>
+                    <button class="checkedAll" id="selectAllDone">
+                        <span class="icon-undo"></span>
+                        <span>全部撤销</span>
+                    </button>
+                </div>
+                <div class="empty-state" id="emptyDone">
+                    <div class="empty-icon"><span class="icon-trophy"></span></div>
+                    <p class="empty-title">暂无已完成</p>
+                    <p class="empty-desc">完成任务后会显示在这里</p>
+                </div>
+                <ol class="haveDoneList" id="done-list"></ol>
+            </section>
+
+            <footer class="footer">
+                <p class="footer-quote">"Anything is possible, if you put your mind to it."</p>
+                <p>Made by CappuccinoRose</p>
+            </footer>
+        </aside>
+    </div>
+
+    <!-- 模态框：添加任务 -->
+    <dialog id="addDialog" class="modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>添加新任务</h2>
+                <button id="closeAddDialog" class="modal-close">
+                    <span class="icon-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="modalTaskInput" placeholder="写下你要做的事..." maxlength="50" autocomplete="off">
+                <div class="modal-hint" style="text-align: right; font-size: 1.3rem; color: var(--text-muted);">
+                    <span id="charCount">0</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmAdd" class="btn-primary">
+                    <span class="icon-check"></span> 确认添加
+                </button>
+                <button id="cancelAdd" class="btn-secondary">
+                    取消
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 模态框：完成确认 -->
+    <dialog id="completeDialog" class="modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>做得好！</h2>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 8px;">你完成了任务：</p>
+                <p class="modal-task-name" id="completedTaskName"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmComplete" class="btn-primary">
+                    <span class="icon-check"></span> 确认完成
+                </button>
+                <button id="cancelComplete" class="btn-secondary">
+                    撤销
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

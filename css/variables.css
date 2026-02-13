@@ -1,0 +1,45 @@
+:root {
+    /* 配色：深色 */
+    --bg-body: #0f172a;    
+    --bg-app: #0f172a;
+    --bg-card: #1e293b;     
+    --bg-card-elevated: #334155; 
+
+    --text-primary: #f1f5f9;  
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-dark: #4f46e5;
+
+    --success-color: #22c55e;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+
+    --border-color: #334155;  
+    --border-light: #475569;
+
+    /* 圆角 & 阴影 */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.25);
+
+    /* 间距 */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* 动画 */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.25s ease;
+}
